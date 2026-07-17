@@ -6,7 +6,7 @@ Aplicación mobile-first desarrollada en Vue 3 que combina una calculadora bási
 
 Diseño inicial generado con Lovable, usado como referencia visual:
 
-![Mockup del diseño](./capturas/01-lovable-mockup.png)
+<img src="./capturas/01-lovable-mockup.png" alt="Mockup del diseño" width="300">
 
 ## Funcionalidades
 
@@ -74,7 +74,7 @@ Se realizaron tests unitarios con Vitest, cubriendo los tres componentes princip
 
     npm run test:unit
 
-![Tests unitarios pasando](./capturas/02-tests-passing.png)
+![<img src="./capturas/02-tests-passing.png" alt="Tests unitarios pasando" width="500">
 
 ### Tests end-to-end (Playwright)
 
@@ -82,7 +82,7 @@ Se realizaron también tests end-to-end con Playwright, simulando la interacció
 
     npx playwright test
 
-![Tests e2e pasando](./capturas/03-e2e-tests-passing.png)
+<img src="./capturas/03-e2e-tests-passing.png" alt="Tests e2e pasando" width="500">
 
 ## Despliegue
 
