@@ -1,69 +1,93 @@
-# .
+# Calculadora Multifuncional — Vue 3
 
-This template should help get you started developing with Vue 3 in Vite.
+Aplicación mobile-first desarrollada en Vue 3 que combina una calculadora básica con memoria, un conversor de divisas en tiempo real y un módulo de información meteorológica.
 
-## Recommended IDE Setup
+## Mockup de referencia
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Diseño inicial generado con Lovable, usado como referencia visual:
 
-## Recommended Browser Setup
+![Mockup del diseño](./capturas/01-lovable-mockup.png)
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Funcionalidades
 
-## Customize configuration
+### Calculadora
+- Operaciones básicas: suma, resta, multiplicación, división
+- Punto decimal y control de errores (ej. división entre 0)
+- Memoria: M+ (sumar a memoria), MR (recuperar), MC (borrar memoria), implementada con Pinia
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+### Conversor de Divisas
+- Conversión en tiempo real entre EUR, USD y JPY
+- Datos obtenidos de la API de CurrencyFreaks (currencyfreaks.com)
+- Selector de moneda origen y dos monedas destino simultáneas
 
-## Project Setup
+### El Tiempo
+- Información meteorológica nacional o de Asturias
+- Datos obtenidos de la API de el-tiempo.net
+- Selector de ciudad dentro del ámbito elegido
+- Icono según el estado del cielo (stateSky)
 
-```sh
-npm install
-```
+## Tecnologías
 
-### Compile and Hot-Reload for Development
+- Vue 3 (Composition API, script setup)
+- Pinia (gestión de estado — memoria de la calculadora)
+- Axios (llamadas a APIs externas)
+- Vitest + @vue/test-utils (tests unitarios)
+- Playwright (tests end-to-end)
+- Vite
 
-```sh
-npm run dev
-```
+## Arquitectura
 
-### Compile and Minify for Production
+Aunque el proyecto no sigue una estructura MVC con carpetas separadas, sí refleja la misma separación de responsabilidades:
 
-```sh
-npm run build
-```
+- **Modelo:** estado reactivo (ref, computed), el store de Pinia (src/stores/memoria.js) y las funciones de mapeo de datos (mapearTasas, mapearCiudad) que transforman los datos en bruto de las APIs.
+- **Vista:** los bloques template de cada componente.
+- **Controlador:** las funciones que gestionan eventos de usuario (pulsarNumero, calcular, cambiarAmbito, etc.) dentro de cada script setup.
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+## Instalación y ejecución
 
-```sh
-npm run test:unit
-```
+Clonar el repositorio:
 
-### Run End-to-End Tests with [Playwright](https://playwright.dev)
+    git clone https://github.com/gmp395/proyecto-individual-vue-calculadora.git
+    cd proyecto-individual-vue-calculadora
 
-```sh
-# Install browsers for the first run
-npx playwright install
+Instalar dependencias:
 
-# When testing on CI, must build the project first
-npm run build
+    npm install
 
-# Runs the end-to-end tests
-npm run test:e2e
-# Runs the tests only on Chromium
-npm run test:e2e -- --project=chromium
-# Runs the tests of a specific file
-npm run test:e2e -- tests/example.spec.ts
-# Runs the tests in debug mode
-npm run test:e2e -- --debug
-```
+### Variables de entorno
 
-### Lint with [ESLint](https://eslint.org/)
+Crea un archivo .env en la raíz del proyecto con tu propia API key de CurrencyFreaks:
 
-```sh
-npm run lint
-```
+    VITE_CURRENCYFREAKS_API_KEY=tu_key_aqui
+
+Puedes obtener una key gratuita en currencyfreaks.com/signup — la API de el-tiempo.net no requiere key.
+
+### Ejecutar en desarrollo
+
+    npm run dev
+
+## Testing
+
+### Tests unitarios (Vitest)
+
+Se realizaron tests unitarios con Vitest, cubriendo los tres componentes principales de la aplicación: la Calculadora, el Conversor de Divisas y El Tiempo, con un total de 10 tests.
+
+    npm run test:unit
+
+![Tests unitarios pasando](./capturas/02-tests-passing.png)
+
+### Tests end-to-end (Playwright)
+
+Se realizaron también tests end-to-end con Playwright, simulando la interacción real de un usuario con la aplicación completa. En total, 12 tests ejecutados sobre tres navegadores distintos (Chromium, Firefox y WebKit).
+
+    npx playwright test
+
+![Tests e2e pasando](./capturas/03-e2e-tests-passing.png)
+
+## Despliegue
+
+La aplicación está desplegada en GitHub Pages: [enlace pendiente]
+
+## Autora
+
+Gema — https://github.com/gmp395
