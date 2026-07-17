@@ -86,7 +86,7 @@ Se realizaron también tests end-to-end con Playwright, simulando la interacció
 
 ## Despliegue
 
-La aplicación está desplegada en GitHub Pages: [enlace pendiente]
+La aplicación está desplegada en GitHub Pages: (https://gmp395.github.io/proyecto-individual-vue-calculadora/)
 
 ## Autora
 
