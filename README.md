@@ -1,4 +1,4 @@
-# Calculadora Multifuncional 
+# Calculadora Multifuncional — Vue 3
 
 Aplicación mobile-first desarrollada en Vue 3 que combina una calculadora básica con memoria, un conversor de divisas en tiempo real y un módulo de información meteorológica.
 
@@ -70,8 +70,8 @@ Aunque el proyecto no sigue una estructura MVC con carpetas separadas, mantiene 
 Clonar el repositorio:
 
 ```bash
-git clone https://github.com/gmp395/calculadora.git
-cd calculadora
+git clone https://github.com/gmp395/calculadora-multifuncional.git
+cd calculadora-multifuncional
 ```
 
 Instalar las dependencias:
@@ -122,7 +122,7 @@ npx playwright test
 
 La aplicación está desplegada mediante GitHub Pages:
 
-[Ver aplicación](https://gmp395.github.io/calculadora/)
+[Ver aplicación](https://gmp395.github.io/calculadora-multifuncional/)
 
 ## Autora
 

@@ -5,7 +5,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/proyecto-individual-vue-calculadora/',
+  base: '/calculadora-multifuncional/',
   plugins: [vue(), vueDevTools()],
   resolve: {
     alias: {
