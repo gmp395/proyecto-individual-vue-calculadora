@@ -1,93 +1,129 @@
-# Calculadora Multifuncional — Vue 3
+# Calculadora Multifuncional 
 
 Aplicación mobile-first desarrollada en Vue 3 que combina una calculadora básica con memoria, un conversor de divisas en tiempo real y un módulo de información meteorológica.
 
+## Índice
+
+- [Mockup de referencia](#mockup-de-referencia)
+- [Funcionalidades](#funcionalidades)
+- [Tecnologías](#tecnologías)
+- [Arquitectura](#arquitectura)
+- [Instalación y ejecución](#instalación-y-ejecución)
+- [Variables de entorno](#variables-de-entorno)
+- [Testing](#testing)
+- [Despliegue](#despliegue)
+- [Autora](#autora)
+
 ## Mockup de referencia
 
-Diseño inicial generado con Lovable, usado como referencia visual:
+Diseño inicial generado con Lovable y utilizado como referencia visual para el desarrollo de la aplicación.
 
-<img src="./capturas/01-lovable-mockup.png" alt="Mockup del diseño" width="300">
+![Mockup de referencia](./capturas/01-lovable-mockup.png)
 
 ## Funcionalidades
 
 ### Calculadora
-- Operaciones básicas: suma, resta, multiplicación, división
-- Punto decimal y control de errores (ej. división entre 0)
-- Memoria: M+ (sumar a memoria), MR (recuperar), MC (borrar memoria), implementada con Pinia
 
-### Conversor de Divisas
-- Conversión en tiempo real entre EUR, USD y JPY
-- Datos obtenidos de la API de CurrencyFreaks (currencyfreaks.com)
-- Selector de moneda origen y dos monedas destino simultáneas
+- Operaciones básicas: suma, resta, multiplicación y división.
+- Punto decimal y control de errores, como la división entre cero.
+- Memoria:
+  - `M+`: sumar a memoria.
+  - `MR`: recuperar memoria.
+  - `MC`: borrar memoria.
+- Gestión de la memoria mediante Pinia.
+
+### Conversor de divisas
+
+- Conversión en tiempo real entre EUR, USD y JPY.
+- Datos obtenidos de la API de CurrencyFreaks.
+- Selector de moneda de origen.
+- Conversión simultánea a dos monedas de destino.
 
 ### El Tiempo
-- Información meteorológica nacional o de Asturias
-- Datos obtenidos de la API de el-tiempo.net
-- Selector de ciudad dentro del ámbito elegido
-- Icono según el estado del cielo (stateSky)
+
+- Información meteorológica nacional o de Asturias.
+- Datos obtenidos de la API de el-tiempo.net.
+- Selector de ciudad dentro del ámbito elegido.
+- Iconos adaptados al estado del cielo.
 
 ## Tecnologías
 
-- Vue 3 (Composition API, script setup)
-- Pinia (gestión de estado — memoria de la calculadora)
-- Axios (llamadas a APIs externas)
-- Vitest + @vue/test-utils (tests unitarios)
-- Playwright (tests end-to-end)
+- Vue 3
+- Composition API
+- Pinia
+- Axios
 - Vite
+- Vitest
+- Vue Test Utils
+- Playwright
 
 ## Arquitectura
 
-Aunque el proyecto no sigue una estructura MVC con carpetas separadas, sí refleja la misma separación de responsabilidades:
+Aunque el proyecto no sigue una estructura MVC con carpetas separadas, mantiene una separación clara de responsabilidades:
 
-- **Modelo:** estado reactivo (ref, computed), el store de Pinia (src/stores/memoria.js) y las funciones de mapeo de datos (mapearTasas, mapearCiudad) que transforman los datos en bruto de las APIs.
-- **Vista:** los bloques template de cada componente.
-- **Controlador:** las funciones que gestionan eventos de usuario (pulsarNumero, calcular, cambiarAmbito, etc.) dentro de cada script setup.
+- **Modelo:** estado reactivo (`ref`, `computed`), store de Pinia (`src/stores/memoria.js`) y funciones de transformación de los datos obtenidos de las APIs.
+- **Vista:** bloques `template` de los componentes Vue.
+- **Controlador:** funciones que gestionan las interacciones del usuario, como `pulsarNumero`, `calcular` o `cambiarAmbito`.
 
 ## Instalación y ejecución
 
 Clonar el repositorio:
 
-    git clone https://github.com/gmp395/proyecto-individual-vue-calculadora.git
-    cd proyecto-individual-vue-calculadora
+```bash
+git clone https://github.com/gmp395/calculadora.git
+cd calculadora
+```
 
-Instalar dependencias:
+Instalar las dependencias:
 
-    npm install
+```bash
+npm install
+```
 
-### Variables de entorno
+Ejecutar la aplicación en desarrollo:
 
-Crea un archivo .env en la raíz del proyecto con tu propia API key de CurrencyFreaks:
+```bash
+npm run dev
+```
 
-    VITE_CURRENCYFREAKS_API_KEY=tu_key_aqui
+## Variables de entorno
 
-Puedes obtener una key gratuita en currencyfreaks.com/signup — la API de el-tiempo.net no requiere key.
+Crea un archivo `.env` en la raíz del proyecto e introduce tu propia API key de CurrencyFreaks:
 
-### Ejecutar en desarrollo
+```env
+VITE_CURRENCYFREAKS_API_KEY=tu_key_aqui
+```
 
-    npm run dev
+La API de el-tiempo.net no requiere API key.
 
 ## Testing
 
-### Tests unitarios (Vitest)
+### Tests unitarios
 
-Se realizaron tests unitarios con Vitest, cubriendo los tres componentes principales de la aplicación: la Calculadora, el Conversor de Divisas y El Tiempo, con un total de 10 tests.
+Se realizaron tests unitarios con Vitest sobre los tres componentes principales de la aplicación: Calculadora, Conversor de Divisas y El Tiempo.
 
-    npm run test:unit
+```bash
+npm run test:unit
+```
 
-![<img src="./capturas/02-tests-passing.png" alt="Tests unitarios pasando" width="500">
+![Tests unitarios](./capturas/02-tests-passing.png)
 
-### Tests end-to-end (Playwright)
+### Tests end-to-end
 
-Se realizaron también tests end-to-end con Playwright, simulando la interacción real de un usuario con la aplicación completa. En total, 12 tests ejecutados sobre tres navegadores distintos (Chromium, Firefox y WebKit).
+También se realizaron tests end-to-end con Playwright, simulando la interacción de un usuario con la aplicación completa sobre Chromium, Firefox y WebKit.
 
-    npx playwright test
+```bash
+npx playwright test
+```
 
-<img src="./capturas/03-e2e-tests-passing.png" alt="Tests e2e pasando" width="500">
+![Tests end-to-end](./capturas/03-e2e-tests-passing.png)
 
 ## Despliegue
 
-La aplicación está desplegada en GitHub Pages: (https://gmp395.github.io/proyecto-individual-vue-calculadora/)
+La aplicación está desplegada mediante GitHub Pages:
+
+[Ver aplicación](https://gmp395.github.io/calculadora/)
 
 ## Autora
 
-Gema — https://github.com/gmp395
+[![GitHub](https://img.shields.io/badge/GitHub-gmp395-181717?logo=github&logoColor=white)](https://github.com/gmp395)
