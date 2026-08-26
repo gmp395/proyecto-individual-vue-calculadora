@@ -1,5 +1,4 @@
-# Calculadora Multifuncional — Vue 3
-
+# Calculadora Multifuncional 
 Aplicación mobile-first desarrollada en Vue 3 que combina una calculadora básica con memoria, un conversor de divisas en tiempo real y un módulo de información meteorológica.
 
 ## Índice
